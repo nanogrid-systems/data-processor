@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import com.nanogrid.dataprocessor.client.SensoringestClient;
 import com.nanogrid.dataprocessor.client.DeviceregistryClient;
 @RestController
-@RequestMapping("/dataprocessor")
+@RequestMapping("/v2")
 public class DataprocessorController {
     private final SensoringestClient sensoringestClient;
     private final DeviceregistryClient deviceregistryClient;
@@ -16,6 +16,6 @@ public class DataprocessorController {
     @GetMapping("/{id}")
     public String getDataprocessor(@PathVariable String id) {
         String sensoringestData = sensoringestClient.fetchSensoringest(id);
-        String deviceregistryData = deviceregistryClient.fetchDeviceregistry(id);        return "data-processor data for ID: " + id;
+        String deviceregistryData = deviceregistryClient.fetchDeviceregistry(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }

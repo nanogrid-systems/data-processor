@@ -10,7 +10,7 @@ public class DeviceregistryClient {
 
     public String fetchDeviceregistry(String id) {
         return client.get()
-                .uri("/deviceregistry/" + id)
+                .uri("/v2/deviceregistry/" + id)
                 .retrieve()
                 .bodyToMono(String.class)
                 .block();

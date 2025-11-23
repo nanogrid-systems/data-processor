@@ -10,7 +10,7 @@ public class SensoringestClient {
 
     public String fetchSensoringest(String id) {
         return client.get()
-                .uri("/sensoringest/" + id)
+                .uri("/v2/sensoringest/" + id)
                 .retrieve()
                 .bodyToMono(String.class)
                 .block();
