@@ -1,0 +1,6 @@
+service: data-processor
+organization: nanogrid-systems
+version: 1.0.0
+dependencies:
+  - sensor-ingest
+  - device-registry
